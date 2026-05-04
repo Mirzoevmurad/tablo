@@ -297,7 +297,7 @@ function startTimer(n){
     if(timers[n].remaining<=0){stopTimer(n);beep(880,.5);setTimeout(()=>beep(880,.5),600);setTimeout(()=>beep(880,1),1200);return}
     timers[n].remaining--;updateTimerDisplay(n);
   },1000);
-  if(n==='extra'&&!timers.main.running)startTimer('main');
+  if(n==='extra'&&!timers.main.running&&timers.main.remaining>0)startTimer('main');
 }
 function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval)}
 function resetTimer(n){stopTimer(n);timers[n].remaining=getInitial(n);updateTimerDisplay(n)}
