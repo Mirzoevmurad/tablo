@@ -172,14 +172,14 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
 <div class="timers">
   <div class="timer-box">
     <h4>Основной таймер</h4>
-    <div class="timer-display main-t" id="main-timer" onclick="editTimer('main')">06:00</div>
+    <div class="timer-display main-t" id="main-timer" onclick="editTimer('main')">03:00</div>
     <div class="timer-controls">
       <button class="btn btn-success btn-sm" onclick="startTimer('main')">Старт</button>
       <button class="btn btn-danger btn-sm" onclick="stopTimer('main')">Стоп</button>
       <button class="btn btn-gray btn-sm" onclick="resetTimer('main')">Сброс</button>
     </div>
     <div class="timer-settings">
-      <label>Время</label><input type="number" id="main-min" value="6" min="0" max="99" onchange="resetTimer('main')"><label>мин</label>
+      <label>Время</label><input type="number" id="main-min" value="3" min="0" max="99" onchange="resetTimer('main')"><label>мин</label>
       <label style="margin-left:8px">Перерыв</label><input type="number" id="main-break" value="30" min="0" max="99"><label>сек</label>
     </div>
   </div>
@@ -237,7 +237,7 @@ function tryLogin(){
 document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
 
 const state={red:{score:0,warnings:[false,false,false]},blue:{score:0,warnings:[false,false,false]}};
-const timers={main:{remaining:360,interval:null,running:false},extra:{remaining:30,interval:null,running:false},med:{remaining:240,interval:null,running:false}};
+const timers={main:{remaining:180,interval:null,running:false},extra:{remaining:30,interval:null,running:false},med:{remaining:240,interval:null,running:false}};
 let sbWin=null;
 let darkMode=true;
 
@@ -281,7 +281,7 @@ function startTimer(n){
   timers[n].interval=setInterval(()=>{
     if(timers[n].remaining<=0){
       stopTimer(n);
-      if(n==='main'){beep(880,1,.8);setTimeout(()=>beep(880,1,.8),1100);setTimeout(()=>beep(660,1.5,1),2200)}
+      if(n==='main'){beep(880,1,.8);setTimeout(()=>beep(880,1,.8),1100);setTimeout(()=>beep(660,1.5,1),2200);startBreak()}
       return;
     }
     timers[n].remaining--;updateTimerDisplay(n);
@@ -289,6 +289,25 @@ function startTimer(n){
   if(n==='extra'&&!timers.main.running&&timers.main.remaining>0)startTimer('main');
 }
 function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval)}
+function startBreak(){
+  const bSec=parseInt(document.getElementById('main-break').value)||30;
+  timers.main.remaining=bSec;
+  updateTimerDisplay('main');
+  timers.main.running=true;
+  timers.main.interval=setInterval(()=>{
+    if(timers.main.remaining<=0){
+      stopTimer('main');
+      beep(440,.5,.6);setTimeout(()=>beep(440,.5,.6),600);
+      const per=document.getElementById('period');
+      per.value=parseInt(per.value)+1;
+      timers.main.remaining=getInitial('main');
+      updateTimerDisplay('main');
+      syncScoreboard();
+      return;
+    }
+    timers.main.remaining--;updateTimerDisplay('main');
+  },1000);
+}
 function resetTimer(n){stopTimer(n);timers[n].remaining=getInitial(n);updateTimerDisplay(n)}
 function editTimer(n){
   if(timers[n].running)return;
