@@ -3,195 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Консоль управления — Табло соревнований</title>
+<title>Консоль управления — Табло</title>
 <style>
+:root{--bg:#f2f2f7;--card:#fff;--card2:#f8f8fa;--text:#1c1c1e;--text2:#8e8e93;--red:#ff3b30;--blue:#007aff;--green:#34c759;--yellow:#ffcc00;--gray:#e5e5ea;--gray2:#c7c7cc;--shadow:0 2px 12px rgba(0,0,0,.08);--radius:14px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#222;color:#fff;user-select:none}
-.console{max-width:1400px;margin:0 auto;padding:8px}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.console{max-width:1400px;margin:0 auto;padding:12px}
+
+/* iOS Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.96);opacity:.8}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.btn-success{background:var(--green);color:#fff}
+.btn-gray{background:var(--gray);color:var(--text)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.btn-lg{padding:10px 24px;font-size:16px}
+
 /* Top bar */
-.top-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.top-bar button{padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;border:2px outset #999;background:#c0c0c0;color:#000}
-.top-bar button:active{border-style:inset}
-.top-bar .new-match{background:#d00;color:#fff;font-size:15px;border-color:#f44}
-.settings{display:flex;gap:12px;align-items:center;margin-left:auto;font-size:12px}
-.settings label{display:flex;align-items:center;gap:3px;cursor:pointer}
-/* Weight */
-.weight-box{display:flex;align-items:center;gap:4px;margin-left:12px;font-weight:700;font-size:14px}
-.weight-box input{width:50px;text-align:center;font-size:14px;padding:2px}
+.top-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.settings{display:flex;gap:14px;margin-left:auto;font-size:13px;color:var(--text2)}
+.settings label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.settings input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.weight-box{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-left:8px}
+.weight-box input{width:50px;text-align:center;font-size:14px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
 
 /* Main grid */
-.main{display:grid;grid-template-columns:1fr 220px 1fr;gap:0;margin-bottom:8px}
+.main{display:grid;grid-template-columns:1fr 200px 1fr;gap:8px;margin-bottom:12px}
 
-/* Fighter panels */
-.panel{padding:10px;position:relative}
-.panel.red{background:linear-gradient(135deg,#b71c1c,#d32f2f);border:2px solid #e53935}
-.panel.blue{background:linear-gradient(135deg,#1565c0,#1e88e5);border:2px solid #42a5f5}
-.field-group{margin-bottom:8px}
-.field-group label{font-size:11px;font-weight:700;display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:1px}
-.field-group input,.field-group select{width:100%;padding:4px 6px;font-size:13px;border:1px solid #999;background:#fff;color:#000}
-.field-group select{cursor:pointer}
+/* Fighter panel */
+.panel{padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel.red{background:linear-gradient(145deg,#ff3b30,#ff6259);color:#fff}
+.panel.blue{background:linear-gradient(145deg,#007aff,#409cff);color:#fff}
+.field-group{margin-bottom:10px}
+.field-group label{font-size:11px;font-weight:700;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
+.field-group input,.field-group select{width:100%;padding:6px 10px;font-size:14px;border:none;border-radius:8px;background:rgba(255,255,255,.9);color:var(--text)}
 
 /* Warnings */
-.warnings{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.warnings .title{font-size:11px;font-weight:700;width:100%;margin-bottom:2px}
-.warn-btn{width:36px;height:36px;font-size:18px;font-weight:700;cursor:pointer;border:2px outset #999;background:#ff0;color:#000;display:flex;align-items:center;justify-content:center}
-.warn-btn.active{background:#f00;color:#fff;border-color:#a00}
-.warn-btn:active{border-style:inset}
-.small-btn{padding:3px 8px;font-size:10px;cursor:pointer;border:2px outset #999;background:#ddd;color:#000;font-weight:700}
-.small-btn:active{border-style:inset}
+.warnings{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.warnings .title{font-size:11px;font-weight:700;width:100%;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
+.warn-btn{width:34px;height:34px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;transition:all .15s}
+.warn-btn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.warn-btn:active{transform:scale(.9)}
+.sm-btn{padding:4px 10px;font-size:10px;cursor:pointer;border:none;border-radius:6px;background:rgba(255,255,255,.25);color:#fff;font-weight:600;transition:all .15s}
+.sm-btn:active{transform:scale(.95);opacity:.7}
 
 /* Score area */
-.score-area{display:flex;gap:4px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.score-btn{padding:8px 12px;font-size:16px;font-weight:700;cursor:pointer;border:2px outset #999;background:#fff;color:#000;min-width:44px;text-align:center}
-.score-btn:active{border-style:inset}
-.score-btn.up{background:#4caf50;color:#fff;font-size:14px;border-color:#388e3c}
-.score-btn.victory{background:gold;color:#000;font-size:14px;font-weight:900;padding:8px 16px;border-color:#fbc02d}
-.score-btn.arrow{background:#666;color:#fff;font-size:18px;border-color:#444}
-.score-btn.trash{background:#888;color:#fff;font-size:18px;border-color:#555}
+.score-area{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.score-btn{padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;border:none;border-radius:10px;background:rgba(255,255,255,.9);color:var(--text);transition:all .15s;min-width:42px;text-align:center}
+.score-btn:active{transform:scale(.93);opacity:.8}
+.score-btn.up{background:var(--green);color:#fff}
+.score-btn.down{background:#ff9500;color:#fff}
+.score-btn.victory{background:var(--yellow);color:#000;font-weight:900;padding:8px 18px}
+.score-btn.trash{background:rgba(255,255,255,.2);color:#fff;font-size:16px}
 
 /* Center panel */
-.center{background:#333;border:2px solid #555;padding:10px;display:flex;flex-direction:column;gap:8px}
-.center h3{text-align:center;font-size:13px;letter-spacing:2px;border-bottom:1px solid #666;padding-bottom:4px}
+.center{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px}
+.center h3{text-align:center;font-size:12px;letter-spacing:1px;color:var(--text2);text-transform:uppercase}
 .center-field{display:flex;align-items:center;gap:6px;justify-content:center}
-.center-field label{font-size:11px;font-weight:700}
-.center-field input{width:50px;text-align:center;font-size:14px;padding:3px}
-.score-display{text-align:center;font-size:48px;font-weight:900;font-variant-numeric:tabular-nums;padding:6px 0}
-.score-display .red-score{color:#ff5252}
-.score-display .blue-score{color:#42a5f5}
-.score-display .sep{color:#888;margin:0 8px}
+.center-field label{font-size:11px;font-weight:700;color:var(--text2)}
+.center-field input{width:50px;text-align:center;font-size:15px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
+.score-display{text-align:center;font-size:52px;font-weight:900;font-variant-numeric:tabular-nums;padding:8px 0}
+.score-display .red-s{color:var(--red)}
+.score-display .blue-s{color:var(--blue)}
+.score-display .sep{color:var(--gray2);margin:0 6px}
 
-/* Timers row */
-.timers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
-.timer-box{background:#1a1a1a;border:2px solid #555;padding:10px;border-radius:4px}
-.timer-box h4{font-size:12px;text-align:center;margin-bottom:6px;letter-spacing:1px;color:#aaa;text-transform:uppercase}
-.timer-display{font-size:56px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;font-family:'Courier New',monospace;padding:4px 0;letter-spacing:2px}
-.timer-display.main-t{color:#0f0}
-.timer-display.extra-t{color:#ff0}
-.timer-display.med-t{color:#f44}
-.timer-controls{display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap}
-.timer-controls button{padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;border:2px outset #999}
-.timer-controls button:active{border-style:inset}
-.btn-start{background:#4caf50;color:#fff;border-color:#388e3c}
-.btn-stop{background:#f44336;color:#fff;border-color:#c62828}
-.btn-reset{background:#888;color:#fff;border-color:#555}
-.timer-settings{display:flex;gap:6px;justify-content:center;margin-top:6px;align-items:center;font-size:11px}
-.timer-settings input{width:40px;text-align:center;font-size:12px;padding:2px}
-.timer-settings label{font-weight:700}
-
-/* Tournament bracket */
-.bracket{margin-bottom:8px;background:#1a1a1a;border:2px solid #555;padding:10px;border-radius:4px}
-.bracket h4{font-size:12px;text-align:center;margin-bottom:6px;letter-spacing:1px;color:#aaa;text-transform:uppercase}
-.bracket-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.bracket-grid label{font-size:11px;display:flex;align-items:center;gap:3px;cursor:pointer;padding:3px 8px;background:#333;border-radius:3px;border:1px solid #555}
-.bracket-grid input[type=radio]{cursor:pointer}
+/* Timers */
+.timers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.timer-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;text-align:center}
+.timer-box h4{font-size:11px;letter-spacing:1px;color:var(--text2);text-transform:uppercase;margin-bottom:8px}
+.timer-display{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;padding:4px 0;letter-spacing:1px;cursor:text}
+.timer-display.main-t{color:var(--green)}
+.timer-display.extra-t{color:#ff9500}
+.timer-display.med-t{color:var(--red)}
+.timer-controls{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.timer-settings{display:flex;gap:6px;justify-content:center;margin-top:8px;align-items:center;font-size:12px;color:var(--text2)}
+.timer-settings input{width:44px;text-align:center;font-size:13px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
+.timer-settings label{font-weight:600}
 
 /* Position */
-.position{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px}
-.position label{font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;cursor:pointer}
-.pos-red{color:#ff5252}
-.pos-blue{color:#42a5f5}
+.position{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+.position label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer}
+.pos-red{color:var(--red)}
+.pos-blue{color:var(--blue)}
+input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
 
-/* Medical timers row */
-.med-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-
-/* Scoreboard overlay */
-.scoreboard-overlay{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;z-index:9999;flex-direction:column}
-.scoreboard-overlay.active{display:flex}
-.sb-top{display:flex;height:65vh}
-.sb-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.sb-side.sb-red{background:linear-gradient(180deg,#b71c1c,#c62828)}
-.sb-side.sb-blue{background:linear-gradient(180deg,#0d47a1,#1565c0)}
-.sb-name{font-size:2.5vw;font-weight:700;margin-bottom:10px;text-align:center}
-.sb-origin{font-size:1.5vw;color:rgba(255,255,255,.7);margin-bottom:20px}
-.sb-score-big{font-size:14vw;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
-.sb-warnings-row{display:flex;gap:10px;margin-top:15px}
-.sb-warn{width:3vw;height:3vw;border-radius:50%;border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:1.5vw;font-weight:700}
-.sb-warn.active{background:#ff0;color:#000;border-color:#ff0}
-.sb-center{width:12vw;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.sb-period{font-size:1.5vw;color:#aaa}
-.sb-period-num{font-size:4vw;font-weight:900}
-.sb-weight{font-size:1.3vw;color:#aaa}
-.sb-bottom{flex:1;background:#111;display:flex;align-items:center;justify-content:center;gap:40px;padding:10px}
-.sb-timer{text-align:center}
-.sb-timer-label{font-size:1.2vw;color:#888;margin-bottom:5px;text-transform:uppercase}
-.sb-timer-val{font-size:6vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'Courier New',monospace}
-.sb-timer-val.green{color:#0f0}
-.sb-timer-val.yellow{color:#ff0}
-.sb-timer-val.red{color:#f44}
-.sb-bracket-info{font-size:1.2vw;color:#ffc107;text-align:center}
-.sb-close{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:20px;cursor:pointer;padding:5px 12px;border-radius:4px;z-index:10000}
-.sb-close:hover{background:rgba(255,255,255,.3)}
-
-/* Audio indicator */
-.audio-note{font-size:10px;color:#888;text-align:center;margin-top:4px}
+/* Bracket */
+.bracket{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.bracket h4{font-size:11px;letter-spacing:1px;color:var(--text2);text-transform:uppercase;margin-bottom:8px;text-align:center}
+.bracket-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bracket-grid label{font-size:12px;display:flex;align-items:center;gap:3px;cursor:pointer;padding:5px 12px;background:var(--card2);border-radius:8px;border:1px solid var(--gray);transition:all .15s}
+.bracket-grid label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
 </style>
 </head>
 <body>
-
-<!-- SCOREBOARD OVERLAY (fullscreen display) -->
-<div class="scoreboard-overlay" id="scoreboard">
-  <button class="sb-close" onclick="closeScoreboard()">✕ Закрыть</button>
-  <div class="sb-top">
-    <div class="sb-side sb-red">
-      <div class="sb-origin" id="sb-red-origin"></div>
-      <div class="sb-name" id="sb-red-name">КРАСНЫЙ</div>
-      <div class="sb-score-big" id="sb-red-score">0</div>
-      <div class="sb-warnings-row" id="sb-red-warnings">
-        <div class="sb-warn" id="sb-rw1">1</div>
-        <div class="sb-warn" id="sb-rw2">2</div>
-        <div class="sb-warn" id="sb-rw3">3</div>
-      </div>
-    </div>
-    <div class="sb-center">
-      <div class="sb-period">ПЕРИОД</div>
-      <div class="sb-period-num" id="sb-period">1</div>
-      <div class="sb-weight" id="sb-weight"></div>
-      <div class="sb-bracket-info" id="sb-bracket"></div>
-    </div>
-    <div class="sb-side sb-blue">
-      <div class="sb-origin" id="sb-blue-origin"></div>
-      <div class="sb-name" id="sb-blue-name">СИНИЙ</div>
-      <div class="sb-score-big" id="sb-blue-score">0</div>
-      <div class="sb-warnings-row" id="sb-blue-warnings">
-        <div class="sb-warn" id="sb-bw1">1</div>
-        <div class="sb-warn" id="sb-bw2">2</div>
-        <div class="sb-warn" id="sb-bw3">3</div>
-      </div>
-    </div>
-  </div>
-  <div class="sb-bottom">
-    <div class="sb-timer">
-      <div class="sb-timer-label">Основной</div>
-      <div class="sb-timer-val green" id="sb-main-timer">06:00</div>
-    </div>
-    <div class="sb-timer">
-      <div class="sb-timer-label">Доп.</div>
-      <div class="sb-timer-val yellow" id="sb-extra-timer">00:30</div>
-    </div>
-    <div class="sb-timer">
-      <div class="sb-timer-label">Мед. помощь</div>
-      <div class="sb-timer-val red" id="sb-med-timer">04:00</div>
-    </div>
-  </div>
-</div>
-
-<!-- CONSOLE -->
 <div class="console">
 
 <!-- Top bar -->
 <div class="top-bar">
-  <button onclick="openScoreboard()">ВЫВЕСТИ ЭКРАН</button>
-  <button onclick="openScoreboard()">РАБОЧИЙ РЕЖИМ</button>
-  <button onclick="closeScoreboard()">ЗАКРЫТЬ ТАБЛО</button>
-  <button class="new-match" onclick="newMatch()">НОВАЯ СХВАТКА</button>
-  <button onclick="refreshScoreboard()">ОБНОВИТЬ ЭКРАН</button>
+  <button class="btn btn-primary" onclick="openScoreboardTab()">ВЫВЕСТИ ЭКРАН</button>
+  <button class="btn btn-success" onclick="goFullscreen()">РАБОЧИЙ РЕЖИМ</button>
+  <button class="btn btn-gray" onclick="closeScoreboardTab()">ЗАКРЫТЬ ТАБЛО</button>
+  <button class="btn btn-danger btn-lg" onclick="newMatch()">НОВАЯ СХВАТКА</button>
+  <button class="btn btn-gray" onclick="syncScoreboard()">ОБНОВИТЬ</button>
   <div class="weight-box">
     ВЕС <input type="number" id="weight" value="0" min="0"> КГ
   </div>
   <div class="settings">
-    <label><input type="checkbox" id="opt-match-num"> Номер схватки (ON/OFF)</label>
-    <label><input type="checkbox" id="opt-auto-leader"> Авто лидер (ON/OFF)</label>
-    <label><input type="checkbox" id="opt-bracket"> Турнирная сетка (ON/OFF)</label>
+    <label><input type="checkbox" id="opt-match-num"> Номер схватки</label>
+    <label><input type="checkbox" id="opt-auto-leader"> Авто лидер</label>
+    <label><input type="checkbox" id="opt-bracket"> Турнирная сетка</label>
   </div>
 </div>
 
@@ -199,381 +120,337 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#222;color:#fff;user-sel
 <div class="main">
   <!-- RED -->
   <div class="panel red">
-    <div class="field-group">
-      <label>От куда</label>
-      <select id="red-origin"><option value="">—</option></select>
-    </div>
-    <div class="field-group">
-      <label>Ф.И.О.</label>
-      <input type="text" id="red-name" placeholder="Имя бойца">
-    </div>
+    <div class="field-group"><label>От куда</label><select id="red-origin"><option value="">—</option></select></div>
+    <div class="field-group"><label>Ф.И.О.</label><input type="text" id="red-name" placeholder="Имя бойца"></div>
     <div class="warnings">
-      <div class="title">ПРЕДУПРЕЖДЕНИЕ</div>
+      <div class="title">Предупреждение</div>
       <div class="warn-btn" id="red-w1" onclick="toggleWarn('red',1)">1</div>
       <div class="warn-btn" id="red-w2" onclick="toggleWarn('red',2)">2</div>
       <div class="warn-btn" id="red-w3" onclick="toggleWarn('red',3)">3</div>
-      <button class="small-btn" onclick="activateWarnings('red')">активация</button>
-      <button class="small-btn" onclick="resetWarnings('red')">СБРОС</button>
+      <button class="sm-btn" onclick="activateWarnings('red')">активация</button>
+      <button class="sm-btn" onclick="resetWarnings('red')">сброс</button>
     </div>
     <div class="score-area">
+      <button class="score-btn up" onclick="addScore('red',1)">▲ UP</button>
+      <button class="score-btn down" onclick="addScore('red',-1)">▼ DOWN</button>
       <button class="score-btn" onclick="addScore('red',1)">+1</button>
       <button class="score-btn" onclick="addScore('red',2)">+2</button>
       <button class="score-btn" onclick="addScore('red',4)">+4</button>
       <button class="score-btn" onclick="addScore('red',5)">+5</button>
-      <button class="score-btn up" onclick="addScore('red',1)">UP</button>
       <button class="score-btn trash" onclick="resetScore('red')">🗑</button>
     </div>
     <div class="score-area">
-      <button class="score-btn arrow" onclick="switchSides()">≫</button>
-      <button class="score-btn victory" onclick="victory('red')">ПОБЕДА</button>
+      <button class="score-btn victory" onclick="victory('red')">🏆 ПОБЕДА</button>
     </div>
   </div>
 
   <!-- CENTER -->
   <div class="center">
-    <h3>ПОЕДИНОК</h3>
-    <div class="center-field">
-      <label>ПЕРИОД</label>
-      <input type="number" id="period" value="1" min="1">
-    </div>
-    <div class="center-field">
-      <label>НОМЕР</label>
-      <input type="number" id="match-num" value="0" min="0">
-    </div>
+    <h3>Поединок</h3>
+    <div class="center-field"><label>Период</label><input type="number" id="period" value="1" min="1"></div>
+    <div class="center-field"><label>Номер</label><input type="number" id="match-num" value="0" min="0"></div>
     <div class="score-display">
-      <span class="red-score" id="red-score-display">0</span>
+      <span class="red-s" id="red-score-display">0</span>
       <span class="sep">:</span>
-      <span class="blue-score" id="blue-score-display">0</span>
+      <span class="blue-s" id="blue-score-display">0</span>
     </div>
-    <div style="text-align:center">
-      <h3>СЧЁТ</h3>
-    </div>
+    <h3>Счёт</h3>
+    <button class="btn btn-gray" style="width:100%" onclick="switchSides()">⇄ Смена сторон</button>
   </div>
 
   <!-- BLUE -->
   <div class="panel blue">
-    <div class="field-group">
-      <label>От куда</label>
-      <select id="blue-origin"><option value="">—</option></select>
-    </div>
-    <div class="field-group">
-      <label>Ф.И.О.</label>
-      <input type="text" id="blue-name" placeholder="Имя бойца">
-    </div>
+    <div class="field-group"><label>От куда</label><select id="blue-origin"><option value="">—</option></select></div>
+    <div class="field-group"><label>Ф.И.О.</label><input type="text" id="blue-name" placeholder="Имя бойца"></div>
     <div class="warnings">
-      <div class="title">ПРЕДУПРЕЖДЕНИЕ</div>
+      <div class="title">Предупреждение</div>
       <div class="warn-btn" id="blue-w1" onclick="toggleWarn('blue',1)">1</div>
       <div class="warn-btn" id="blue-w2" onclick="toggleWarn('blue',2)">2</div>
       <div class="warn-btn" id="blue-w3" onclick="toggleWarn('blue',3)">3</div>
-      <button class="small-btn" onclick="activateWarnings('blue')">активация</button>
-      <button class="small-btn" onclick="resetWarnings('blue')">СБРОС</button>
+      <button class="sm-btn" onclick="activateWarnings('blue')">активация</button>
+      <button class="sm-btn" onclick="resetWarnings('blue')">сброс</button>
     </div>
     <div class="score-area">
+      <button class="score-btn up" onclick="addScore('blue',1)">▲ UP</button>
+      <button class="score-btn down" onclick="addScore('blue',-1)">▼ DOWN</button>
       <button class="score-btn" onclick="addScore('blue',1)">+1</button>
       <button class="score-btn" onclick="addScore('blue',2)">+2</button>
       <button class="score-btn" onclick="addScore('blue',4)">+4</button>
       <button class="score-btn" onclick="addScore('blue',5)">+5</button>
-      <button class="score-btn up" onclick="addScore('blue',1)">UP</button>
       <button class="score-btn trash" onclick="resetScore('blue')">🗑</button>
     </div>
     <div class="score-area">
-      <button class="score-btn victory" onclick="victory('blue')">ПОБЕДА</button>
-      <button class="score-btn arrow" onclick="switchSides()">≪</button>
+      <button class="score-btn victory" onclick="victory('blue')">🏆 ПОБЕДА</button>
     </div>
   </div>
 </div>
 
 <!-- Timers -->
 <div class="timers">
-  <!-- Main timer -->
   <div class="timer-box">
     <h4>Основной таймер</h4>
-    <div class="timer-display main-t" id="main-timer">06:00</div>
+    <div class="timer-display main-t" id="main-timer" contenteditable="false" onclick="editTimer('main')">06:00</div>
     <div class="timer-controls">
-      <button class="btn-start" onclick="startTimer('main')">СТАРТ</button>
-      <button class="btn-stop" onclick="stopTimer('main')">СТОП</button>
-      <button class="btn-reset" onclick="resetTimer('main')">СБРОС</button>
+      <button class="btn btn-success btn-sm" onclick="startTimer('main')">Старт</button>
+      <button class="btn btn-danger btn-sm" onclick="stopTimer('main')">Стоп</button>
+      <button class="btn btn-gray btn-sm" onclick="resetTimer('main')">Сброс</button>
     </div>
     <div class="timer-settings">
-      <label>ВРЕМЯ</label>
-      <input type="number" id="main-min" value="6" min="0" max="99" onchange="resetTimer('main')">
-      <label>МИН</label>
-      <label style="margin-left:8px">ПЕРЕРЫВ</label>
-      <input type="number" id="main-break" value="30" min="0" max="99">
-      <label>СЕК</label>
+      <label>Время</label><input type="number" id="main-min" value="6" min="0" max="99" onchange="resetTimer('main')"><label>мин</label>
+      <label style="margin-left:8px">Перерыв</label><input type="number" id="main-break" value="30" min="0" max="99"><label>сек</label>
     </div>
   </div>
-
-  <!-- Extra timer -->
   <div class="timer-box">
     <h4>Дополнительный таймер</h4>
-    <div class="timer-display extra-t" id="extra-timer">00:30</div>
+    <div class="timer-display extra-t" id="extra-timer" onclick="editTimer('extra')">00:30</div>
     <div class="timer-controls">
-      <button class="btn-start" onclick="startTimer('extra')">СТАРТ</button>
-      <button class="btn-stop" onclick="stopTimer('extra')">СТОП</button>
-      <button class="btn-reset" onclick="resetTimer('extra')">СБРОС</button>
+      <button class="btn btn-success btn-sm" onclick="startTimer('extra')">Старт</button>
+      <button class="btn btn-danger btn-sm" onclick="stopTimer('extra')">Стоп</button>
+      <button class="btn btn-gray btn-sm" onclick="resetTimer('extra')">Сброс</button>
     </div>
     <div class="timer-settings">
-      <label>ВРЕМЯ</label>
-      <input type="number" id="extra-sec" value="30" min="0" max="300" onchange="resetTimer('extra')">
-      <label>СЕК</label>
+      <label>Время</label><input type="number" id="extra-sec" value="30" min="0" max="300" onchange="resetTimer('extra')"><label>сек</label>
     </div>
     <div class="position">
-      <label class="pos-red"><input type="radio" name="position" value="red"> КРАСНЫЙ</label>
-      <label class="pos-blue"><input type="radio" name="position" value="blue"> СИНИЙ</label>
+      <label class="pos-red"><input type="radio" name="position" value="red" checked> Красный</label>
+      <label class="pos-blue"><input type="radio" name="position" value="blue"> Синий</label>
     </div>
   </div>
-
-  <!-- Medical timer -->
   <div class="timer-box">
-    <h4>Таймер медицинской помощи</h4>
-    <div class="timer-display med-t" id="med-timer">04:00</div>
+    <h4>Таймер мед. помощи</h4>
+    <div class="timer-display med-t" id="med-timer" onclick="editTimer('med')">04:00</div>
     <div class="timer-controls">
-      <button class="btn-start" onclick="startTimer('med')">СТАРТ</button>
-      <button class="btn-stop" onclick="stopTimer('med')">СТОП</button>
-      <button class="btn-reset" onclick="resetTimer('med')">СБРОС</button>
+      <button class="btn btn-success btn-sm" onclick="startTimer('med')">Старт</button>
+      <button class="btn btn-danger btn-sm" onclick="stopTimer('med')">Стоп</button>
+      <button class="btn btn-gray btn-sm" onclick="resetTimer('med')">Сброс</button>
     </div>
     <div class="timer-settings">
-      <label>ВРЕМЯ</label>
-      <input type="number" id="med-min" value="4" min="0" max="99" onchange="resetTimer('med')">
-      <label>МИН</label>
+      <label>Время</label><input type="number" id="med-min" value="4" min="0" max="99" onchange="resetTimer('med')"><label>мин</label>
     </div>
   </div>
 </div>
 
-<!-- Tournament bracket -->
+<!-- Bracket -->
 <div class="bracket">
   <h4>Турнирная сетка</h4>
   <div class="bracket-grid">
     <label><input type="radio" name="bracket" value="Квалификация" checked> Квалификация</label>
-    <label><input type="radio" name="bracket" value="1/64 финала"> 1/64 финала</label>
-    <label><input type="radio" name="bracket" value="1/32 финала"> 1/32 финала</label>
-    <label><input type="radio" name="bracket" value="1/16 финала"> 1/16 финала</label>
-    <label><input type="radio" name="bracket" value="1/8 финала"> 1/8 финала</label>
-    <label><input type="radio" name="bracket" value="1/4 финала"> 1/4 финала</label>
-    <label><input type="radio" name="bracket" value="1/2 финала"> 1/2 финала</label>
-    <label><input type="radio" name="bracket" value="Утешительные"> Утешительные</label>
+    <label><input type="radio" name="bracket" value="1/64 финала"> 1/64</label>
+    <label><input type="radio" name="bracket" value="1/32 финала"> 1/32</label>
+    <label><input type="radio" name="bracket" value="1/16 финала"> 1/16</label>
+    <label><input type="radio" name="bracket" value="1/8 финала"> 1/8</label>
+    <label><input type="radio" name="bracket" value="1/4 финала"> 1/4</label>
+    <label><input type="radio" name="bracket" value="1/2 финала"> 1/2</label>
+    <label><input type="radio" name="bracket" value="Утешительные"> Утеш.</label>
     <label><input type="radio" name="bracket" value="3 место"> 3 место</label>
     <label><input type="radio" name="bracket" value="Финал"> Финал</label>
   </div>
 </div>
-
-<div class="audio-note">🔔 Звуковой сигнал при окончании таймера</div>
-
 </div>
 
 <script>
 /* === STATE === */
-const state = {
-  red: { score: 0, warnings: [false, false, false] },
-  blue: { score: 0, warnings: [false, false, false] }
-};
-
-const timers = {
-  main: { remaining: 360, interval: null, running: false },
-  extra: { remaining: 30, interval: null, running: false },
-  med: { remaining: 240, interval: null, running: false }
-};
+const state={red:{score:0,warnings:[false,false,false]},blue:{score:0,warnings:[false,false,false]}};
+const timers={main:{remaining:360,interval:null,running:false},extra:{remaining:30,interval:null,running:false},med:{remaining:240,interval:null,running:false}};
+let sbWin=null;
 
 /* === AUDIO === */
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-function beep(freq, duration) {
-  const o = audioCtx.createOscillator();
-  const g = audioCtx.createGain();
-  o.connect(g); g.connect(audioCtx.destination);
-  o.frequency.value = freq;
-  g.gain.value = 0.3;
-  o.start(); o.stop(audioCtx.currentTime + duration);
-}
+const audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+function beep(f,d){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;g.gain.value=.3;o.start();o.stop(audioCtx.currentTime+d)}
 
-/* === REGIONS LIST === */
-const regions = [
-  'Москва','Санкт-Петербург','Дагестан','Чечня','Татарстан','Краснодарский край',
-  'Ростовская обл.','Самарская обл.','Свердловская обл.','Новосибирская обл.',
-  'Башкортостан','Осетия','Кабардино-Балкария','Ингушетия','Адыгея',
-  'Карачаево-Черкесия','Тюменская обл.','Красноярский край','Пермский край',
-  'Волгоградская обл.','Другой регион'
-];
-function initRegions() {
-  ['red-origin','blue-origin'].forEach(id => {
-    const sel = document.getElementById(id);
-    regions.forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; sel.appendChild(o); });
-  });
-}
+/* === REGIONS === */
+const regions=['Москва','Санкт-Петербург','Дагестан','Чечня','Татарстан','Краснодарский край','Ростовская обл.','Самарская обл.','Свердловская обл.','Новосибирская обл.','Башкортостан','Осетия','Кабардино-Балкария','Ингушетия','Адыгея','Карачаево-Черкесия','Тюменская обл.','Красноярский край','Пермский край','Волгоградская обл.','Другой регион'];
+['red-origin','blue-origin'].forEach(id=>{const s=document.getElementById(id);regions.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;s.appendChild(o)})});
 
 /* === SCORES === */
-function addScore(side, pts) {
-  state[side].score += pts;
-  updateScoreDisplay();
-  if (document.getElementById('opt-auto-leader').checked) checkAutoLeader();
+function addScore(side,pts){state[side].score=Math.max(0,state[side].score+pts);updateScoreDisplay();if(document.getElementById('opt-auto-leader').checked)checkAutoLeader()}
+function resetScore(side){state[side].score=0;updateScoreDisplay()}
+function updateScoreDisplay(){
+  document.getElementById('red-score-display').textContent=state.red.score;
+  document.getElementById('blue-score-display').textContent=state.blue.score;
+  syncScoreboard();
 }
-function resetScore(side) {
-  state[side].score = 0;
-  updateScoreDisplay();
-}
-function updateScoreDisplay() {
-  document.getElementById('red-score-display').textContent = state.red.score;
-  document.getElementById('blue-score-display').textContent = state.blue.score;
-  document.getElementById('sb-red-score').textContent = state.red.score;
-  document.getElementById('sb-blue-score').textContent = state.blue.score;
-}
-function checkAutoLeader() {
-  const rd = document.querySelector('.panel.red');
-  const bd = document.querySelector('.panel.blue');
-  rd.style.outline = state.red.score > state.blue.score ? '3px solid gold' : 'none';
-  bd.style.outline = state.blue.score > state.red.score ? '3px solid gold' : 'none';
+function checkAutoLeader(){
+  document.querySelector('.panel.red').style.outline=state.red.score>state.blue.score?'3px solid gold':'none';
+  document.querySelector('.panel.blue').style.outline=state.blue.score>state.red.score?'3px solid gold':'none';
 }
 
 /* === WARNINGS === */
-function toggleWarn(side, n) {
-  const idx = n - 1;
-  state[side].warnings[idx] = !state[side].warnings[idx];
-  updateWarningDisplay(side);
-}
-function activateWarnings(side) {
-  state[side].warnings = state[side].warnings.map(() => true);
-  updateWarningDisplay(side);
-}
-function resetWarnings(side) {
-  state[side].warnings = [false, false, false];
-  updateWarningDisplay(side);
-}
-function updateWarningDisplay(side) {
-  for (let i = 1; i <= 3; i++) {
-    const el = document.getElementById(`${side}-w${i}`);
-    el.classList.toggle('active', state[side].warnings[i-1]);
-    const sbId = side === 'red' ? `sb-rw${i}` : `sb-bw${i}`;
-    document.getElementById(sbId).classList.toggle('active', state[side].warnings[i-1]);
-  }
-}
+function toggleWarn(s,n){state[s].warnings[n-1]=!state[s].warnings[n-1];updateWarningDisplay(s)}
+function activateWarnings(s){state[s].warnings=[true,true,true];updateWarningDisplay(s)}
+function resetWarnings(s){state[s].warnings=[false,false,false];updateWarningDisplay(s)}
+function updateWarningDisplay(s){for(let i=1;i<=3;i++)document.getElementById(`${s}-w${i}`).classList.toggle('active',state[s].warnings[i-1]);syncScoreboard()}
 
 /* === TIMERS === */
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function getInitial(n){
+  if(n==='main')return parseInt(document.getElementById('main-min').value||6)*60;
+  if(n==='extra')return parseInt(document.getElementById('extra-sec').value||30);
+  if(n==='med')return parseInt(document.getElementById('med-min').value||4)*60;
 }
-function getInitialTime(name) {
-  if (name === 'main') return parseInt(document.getElementById('main-min').value || 6) * 60;
-  if (name === 'extra') return parseInt(document.getElementById('extra-sec').value || 30);
-  if (name === 'med') return parseInt(document.getElementById('med-min').value || 4) * 60;
-}
-function updateTimerDisplay(name) {
-  const str = formatTime(timers[name].remaining);
-  document.getElementById(name + '-timer').textContent = str;
-  const sbMap = { main: 'sb-main-timer', extra: 'sb-extra-timer', med: 'sb-med-timer' };
-  document.getElementById(sbMap[name]).textContent = str;
-}
-function startTimer(name) {
-  if (timers[name].running) return;
+function updateTimerDisplay(n){document.getElementById(n+'-timer').textContent=fmt(timers[n].remaining);syncScoreboard()}
+function startTimer(n){
+  if(timers[n].running)return;
   audioCtx.resume();
-  timers[name].running = true;
-  timers[name].interval = setInterval(() => {
-    if (timers[name].remaining <= 0) {
-      stopTimer(name);
-      beep(880, 0.5);
-      setTimeout(() => beep(880, 0.5), 600);
-      setTimeout(() => beep(880, 1), 1200);
-      return;
-    }
-    timers[name].remaining--;
-    updateTimerDisplay(name);
-  }, 1000);
+  timers[n].running=true;
+  timers[n].interval=setInterval(()=>{
+    if(timers[n].remaining<=0){stopTimer(n);beep(880,.5);setTimeout(()=>beep(880,.5),600);setTimeout(()=>beep(880,1),1200);return}
+    timers[n].remaining--;updateTimerDisplay(n);
+  },1000);
+  if(n==='extra'&&!timers.main.running)startTimer('main');
 }
-function stopTimer(name) {
-  timers[name].running = false;
-  clearInterval(timers[name].interval);
-}
-function resetTimer(name) {
-  stopTimer(name);
-  timers[name].remaining = getInitialTime(name);
-  updateTimerDisplay(name);
+function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval)}
+function resetTimer(n){stopTimer(n);timers[n].remaining=getInitial(n);updateTimerDisplay(n)}
+
+/* Edit timer by clicking on it */
+function editTimer(n){
+  if(timers[n].running)return;
+  const el=document.getElementById(n+'-timer');
+  const cur=el.textContent;
+  const val=prompt('Введите время (ММ:СС):',cur);
+  if(!val)return;
+  const parts=val.split(':');
+  if(parts.length===2){const m=parseInt(parts[0])||0,s=parseInt(parts[1])||0;timers[n].remaining=m*60+s;updateTimerDisplay(n)}
+  else if(parts.length===1){const total=parseInt(parts[0])||0;timers[n].remaining=total;updateTimerDisplay(n)}
 }
 
 /* === VICTORY === */
-function victory(side) {
-  const name = document.getElementById(side + '-name').value || (side === 'red' ? 'КРАСНЫЙ' : 'СИНИЙ');
-  beep(1200, 0.3);
-  setTimeout(() => beep(1400, 0.3), 350);
-  setTimeout(() => beep(1600, 0.5), 700);
-  stopTimer('main');
-  stopTimer('extra');
-  alert('🏆 ПОБЕДА: ' + name + ' (' + (side === 'red' ? 'красный' : 'синий') + ')');
+function victory(side){
+  const name=document.getElementById(side+'-name').value||(side==='red'?'КРАСНЫЙ':'СИНИЙ');
+  beep(1200,.3);setTimeout(()=>beep(1400,.3),350);setTimeout(()=>beep(1600,.5),700);
+  stopTimer('main');stopTimer('extra');
+  alert('🏆 ПОБЕДА: '+name+' ('+(side==='red'?'красный':'синий')+')');
 }
 
-/* === SWITCH SIDES === */
-function switchSides() {
-  const tmp = { ...state.red };
-  state.red.score = state.blue.score;
-  state.blue.score = tmp.score;
-  state.red.warnings = [...state.blue.warnings];
-  state.blue.warnings = [...tmp.warnings];
-  const rn = document.getElementById('red-name').value;
-  const bn = document.getElementById('blue-name').value;
-  document.getElementById('red-name').value = bn;
-  document.getElementById('blue-name').value = rn;
-  const ro = document.getElementById('red-origin').value;
-  const bo = document.getElementById('blue-origin').value;
-  document.getElementById('red-origin').value = bo;
-  document.getElementById('blue-origin').value = ro;
-  updateScoreDisplay();
-  updateWarningDisplay('red');
-  updateWarningDisplay('blue');
+/* === SWITCH === */
+function switchSides(){
+  const tmp={score:state.red.score,warnings:[...state.red.warnings]};
+  state.red.score=state.blue.score;state.blue.score=tmp.score;
+  state.red.warnings=[...state.blue.warnings];state.blue.warnings=[...tmp.warnings];
+  const rn=document.getElementById('red-name').value,bn=document.getElementById('blue-name').value;
+  document.getElementById('red-name').value=bn;document.getElementById('blue-name').value=rn;
+  const ro=document.getElementById('red-origin').value,bo=document.getElementById('blue-origin').value;
+  document.getElementById('red-origin').value=bo;document.getElementById('blue-origin').value=ro;
+  updateScoreDisplay();updateWarningDisplay('red');updateWarningDisplay('blue');
 }
 
 /* === NEW MATCH === */
-function newMatch() {
-  if (!confirm('Начать новую схватку? Все данные будут сброшены.')) return;
-  state.red.score = 0; state.blue.score = 0;
-  state.red.warnings = [false, false, false];
-  state.blue.warnings = [false, false, false];
-  document.getElementById('red-name').value = '';
-  document.getElementById('blue-name').value = '';
-  document.getElementById('red-origin').value = '';
-  document.getElementById('blue-origin').value = '';
-  document.getElementById('period').value = 1;
-  resetTimer('main'); resetTimer('extra'); resetTimer('med');
-  updateScoreDisplay();
-  updateWarningDisplay('red');
-  updateWarningDisplay('blue');
+function newMatch(){
+  if(!confirm('Начать новую схватку? Все данные будут сброшены.'))return;
+  state.red.score=0;state.blue.score=0;state.red.warnings=[false,false,false];state.blue.warnings=[false,false,false];
+  document.getElementById('red-name').value='';document.getElementById('blue-name').value='';
+  document.getElementById('red-origin').value='';document.getElementById('blue-origin').value='';
+  document.getElementById('period').value=1;
+  resetTimer('main');resetTimer('extra');resetTimer('med');
+  updateScoreDisplay();updateWarningDisplay('red');updateWarningDisplay('blue');
 }
 
-/* === SCOREBOARD OVERLAY === */
-function openScoreboard() {
-  refreshScoreboard();
-  document.getElementById('scoreboard').classList.add('active');
+/* === SCOREBOARD IN NEW TAB === */
+function getScoreboardHTML(){
+  const pos=document.querySelector('input[name="position"]:checked')?.value||'red';
+  const bracket=document.querySelector('input[name="bracket"]:checked')?.value||'';
+  const w=document.getElementById('weight').value;
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Табло</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.top{display:flex;flex:1}
+.side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative}
+.side.r{background:linear-gradient(180deg,#c0392b,#e74c3c)}
+.side.b{background:linear-gradient(180deg,#2471a3,#2e86c1)}
+.origin{font-size:2vw;opacity:.8;margin-bottom:8px}
+.name{font-size:3vw;font-weight:800;margin-bottom:16px;text-align:center}
+.score-big{font-size:16vw;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.warns{display:flex;gap:12px;margin-top:16px}
+.w{width:3.5vw;height:3.5vw;border-radius:50%;border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:1.8vw;font-weight:700}
+.w.on{background:#f1c40f;color:#000;border-color:#f1c40f}
+.mid{width:10vw;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.per-label{font-size:1.3vw;color:#888}
+.per-num{font-size:4vw;font-weight:900}
+.wt{font-size:1.2vw;color:#aaa}
+.brk{font-size:1.1vw;color:#f39c12}
+.bottom{height:20vh;background:#111;display:flex;align-items:center;justify-content:center;gap:60px}
+.tmr{text-align:center}
+.tmr-label{font-size:1.1vw;color:#888;margin-bottom:4px;text-transform:uppercase}
+.tmr-val{font-size:5.5vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace}
+.green{color:#2ecc71}.yellow{color:#f39c12}.red{color:#e74c3c}
+.extra-side{position:absolute;bottom:10px;font-size:4vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;color:#f39c12;opacity:.9}
+</style></head><body>
+<div class="top">
+  <div class="side r">
+    <div class="origin" id="sb-ro">${document.getElementById('red-origin').value}</div>
+    <div class="name" id="sb-rn">${document.getElementById('red-name').value||'КРАСНЫЙ'}</div>
+    <div class="score-big" id="sb-rs">${state.red.score}</div>
+    <div class="warns"><div class="w${state.red.warnings[0]?' on':''}" id="rw1">1</div><div class="w${state.red.warnings[1]?' on':''}" id="rw2">2</div><div class="w${state.red.warnings[2]?' on':''}" id="rw3">3</div></div>
+    ${pos==='red'?'<div class="extra-side" id="extra-on-side">'+fmt(timers.extra.remaining)+'</div>':''}
+  </div>
+  <div class="mid">
+    <div class="per-label">ПЕРИОД</div>
+    <div class="per-num" id="sb-per">${document.getElementById('period').value}</div>
+    <div class="wt" id="sb-wt">${w>0?w+' кг':''}</div>
+    <div class="brk" id="sb-brk">${bracket}</div>
+  </div>
+  <div class="side b">
+    <div class="origin" id="sb-bo">${document.getElementById('blue-origin').value}</div>
+    <div class="name" id="sb-bn">${document.getElementById('blue-name').value||'СИНИЙ'}</div>
+    <div class="score-big" id="sb-bs">${state.blue.score}</div>
+    <div class="warns"><div class="w${state.blue.warnings[0]?' on':''}" id="bw1">1</div><div class="w${state.blue.warnings[1]?' on':''}" id="bw2">2</div><div class="w${state.blue.warnings[2]?' on':''}" id="bw3">3</div></div>
+    ${pos==='blue'?'<div class="extra-side" id="extra-on-side">'+fmt(timers.extra.remaining)+'</div>':''}
+  </div>
+</div>
+<div class="bottom">
+  <div class="tmr"><div class="tmr-label">Основной</div><div class="tmr-val green" id="sb-mt">${fmt(timers.main.remaining)}</div></div>
+  <div class="tmr"><div class="tmr-label">Мед. помощь</div><div class="tmr-val red" id="sb-med">${fmt(timers.med.remaining)}</div></div>
+</div>
+</body></html>`;
 }
-function closeScoreboard() {
-  document.getElementById('scoreboard').classList.remove('active');
+
+function openScoreboardTab(){
+  if(sbWin&&!sbWin.closed){sbWin.focus();return}
+  sbWin=window.open('','_blank');
+  sbWin.document.open();sbWin.document.write(getScoreboardHTML());sbWin.document.close();
 }
-function refreshScoreboard() {
-  document.getElementById('sb-red-name').textContent = document.getElementById('red-name').value || 'КРАСНЫЙ';
-  document.getElementById('sb-blue-name').textContent = document.getElementById('blue-name').value || 'СИНИЙ';
-  document.getElementById('sb-red-origin').textContent = document.getElementById('red-origin').value;
-  document.getElementById('sb-blue-origin').textContent = document.getElementById('blue-origin').value;
-  document.getElementById('sb-period').textContent = document.getElementById('period').value;
-  const w = document.getElementById('weight').value;
-  document.getElementById('sb-weight').textContent = w > 0 ? w + ' кг' : '';
-  const sel = document.querySelector('input[name="bracket"]:checked');
-  document.getElementById('sb-bracket').textContent = sel ? sel.value : '';
-  updateScoreDisplay();
+function closeScoreboardTab(){if(sbWin&&!sbWin.closed)sbWin.close();sbWin=null}
+function goFullscreen(){
+  if(!sbWin||sbWin.closed){openScoreboardTab();setTimeout(()=>{try{sbWin.document.documentElement.requestFullscreen()}catch(e){}},500);return}
+  try{sbWin.document.documentElement.requestFullscreen()}catch(e){}
 }
+
+function syncScoreboard(){
+  if(!sbWin||sbWin.closed)return;
+  const d=sbWin.document;
+  const pos=document.querySelector('input[name="position"]:checked')?.value||'red';
+  try{
+    d.getElementById('sb-rs').textContent=state.red.score;
+    d.getElementById('sb-bs').textContent=state.blue.score;
+    d.getElementById('sb-rn').textContent=document.getElementById('red-name').value||'КРАСНЫЙ';
+    d.getElementById('sb-bn').textContent=document.getElementById('blue-name').value||'СИНИЙ';
+    d.getElementById('sb-ro').textContent=document.getElementById('red-origin').value;
+    d.getElementById('sb-bo').textContent=document.getElementById('blue-origin').value;
+    d.getElementById('sb-per').textContent=document.getElementById('period').value;
+    const w=document.getElementById('weight').value;
+    d.getElementById('sb-wt').textContent=w>0?w+' кг':'';
+    d.getElementById('sb-brk').textContent=document.querySelector('input[name="bracket"]:checked')?.value||'';
+    d.getElementById('sb-mt').textContent=fmt(timers.main.remaining);
+    d.getElementById('sb-med').textContent=fmt(timers.med.remaining);
+    for(let i=1;i<=3;i++){d.getElementById('rw'+i).classList.toggle('on',state.red.warnings[i-1]);d.getElementById('bw'+i).classList.toggle('on',state.blue.warnings[i-1])}
+    let eos=d.getElementById('extra-on-side');
+    if(eos)eos.textContent=fmt(timers.extra.remaining);
+  }catch(e){}
+}
+
+/* Sync loop */
+setInterval(syncScoreboard,300);
 
 /* === INIT === */
-initRegions();
-resetTimer('main');
-resetTimer('extra');
-resetTimer('med');
+resetTimer('main');resetTimer('extra');resetTimer('med');
 
-/* Keyboard shortcuts */
-document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  switch(e.code) {
-    case 'Space': e.preventDefault(); timers.main.running ? stopTimer('main') : startTimer('main'); break;
-    case 'KeyR': if (e.ctrlKey) { e.preventDefault(); resetTimer('main'); } break;
-    case 'Escape': closeScoreboard(); break;
-    case 'KeyF': openScoreboard(); break;
-  }
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.code==='Space'){e.preventDefault();timers.main.running?stopTimer('main'):startTimer('main')}
+  if(e.code==='KeyF'){openScoreboardTab()}
+  if(e.code==='Escape'){closeScoreboardTab()}
 });
 </script>
 </body>
