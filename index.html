@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Консоль управления — Табло</title>
 <style>
-:root{--bg:#f2f2f7;--card:#fff;--card2:#f8f8fa;--text:#1c1c1e;--text2:#8e8e93;--red:#ff3b30;--blue:#007aff;--green:#34c759;--yellow:#ffcc00;--gray:#e5e5ea;--gray2:#c7c7cc;--shadow:0 2px 12px rgba(0,0,0,.08);--radius:14px}
+:root{--bg:#f2f2f7;--card:#fff;--card2:#f8f8fa;--text:#1c1c1e;--text2:#8e8e93;--red:#ff3b30;--blue:#007aff;--green:#34c759;--yellow:#ffcc00;--orange:#ff9500;--gray:#e5e5ea;--gray2:#c7c7cc;--shadow:0 2px 16px rgba(0,0,0,.06);--radius:16px;--panel-red:linear-gradient(145deg,#ff3b30,#ff6259);--panel-blue:linear-gradient(145deg,#007aff,#409cff)}
+[data-theme=dark]{--bg:#1c1c1e;--card:#2c2c2e;--card2:#3a3a3c;--text:#f2f2f7;--text2:#98989d;--gray:#3a3a3c;--gray2:#48484a;--shadow:0 2px 16px rgba(0,0,0,.3);--panel-red:linear-gradient(145deg,#c0392b,#e74c3c);--panel-blue:linear-gradient(145deg,#1a5276,#2e86c1)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 .console{max-width:1400px;margin:0 auto;padding:12px}
-
-/* iOS Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.96);opacity:.8}
 .btn-primary{background:var(--blue);color:#fff}
 .btn-danger{background:var(--red);color:#fff}
@@ -19,87 +18,62 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sa
 .btn-gray{background:var(--gray);color:var(--text)}
 .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
 .btn-lg{padding:10px 24px;font-size:16px}
-
-/* Top bar */
-.top-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
-.settings{display:flex;gap:14px;margin-left:auto;font-size:13px;color:var(--text2)}
-.settings label{display:flex;align-items:center;gap:4px;cursor:pointer}
-.settings input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
-.weight-box{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-left:8px}
-.weight-box input{width:50px;text-align:center;font-size:14px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
-
-/* Main grid */
-.main{display:grid;grid-template-columns:1fr 200px 1fr;gap:8px;margin-bottom:12px}
-
-/* Fighter panel */
-.panel{padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)}
-.panel.red{background:linear-gradient(145deg,#ff3b30,#ff6259);color:#fff}
-.panel.blue{background:linear-gradient(145deg,#007aff,#409cff);color:#fff}
+.top-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+.weight-box{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-left:auto}
+.weight-box input{width:55px;text-align:center;font-size:14px;padding:5px;border:1px solid var(--gray2);border-radius:10px;background:var(--card2);color:var(--text)}
+.theme-toggle{margin-left:12px;padding:6px 14px;border:none;border-radius:10px;font-size:18px;cursor:pointer;background:var(--gray);transition:all .15s}
+.theme-toggle:active{transform:scale(.9)}
+.main{display:grid;grid-template-columns:1fr 180px 1fr;gap:10px;margin-bottom:12px}
+.panel{padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);color:#fff}
+.panel.red{background:var(--panel-red)}
+.panel.blue{background:var(--panel-blue)}
 .field-group{margin-bottom:10px}
-.field-group label{font-size:11px;font-weight:700;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
-.field-group input,.field-group select{width:100%;padding:6px 10px;font-size:14px;border:none;border-radius:8px;background:rgba(255,255,255,.9);color:var(--text)}
-
-/* Warnings */
+.field-group label{font-size:11px;font-weight:700;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
+.field-group input{width:100%;padding:8px 12px;font-size:14px;border:none;border-radius:10px;background:rgba(255,255,255,.92);color:#1c1c1e}
+.field-group input::placeholder{color:#8e8e93}
 .warnings{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .warnings .title{font-size:11px;font-weight:700;width:100%;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;opacity:.85}
-.warn-btn{width:34px;height:34px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;transition:all .15s}
-.warn-btn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
-.warn-btn:active{transform:scale(.9)}
-.sm-btn{padding:4px 10px;font-size:10px;cursor:pointer;border:none;border-radius:6px;background:rgba(255,255,255,.25);color:#fff;font-weight:600;transition:all .15s}
+.warn-btn{width:36px;height:36px;font-size:16px;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .15s}
+.warn-btn.active{background:var(--yellow);color:#000;border-color:var(--yellow);box-shadow:0 0 12px rgba(255,204,0,.5)}
+.warn-btn:active{transform:scale(.88)}
+.sm-btn{padding:5px 12px;font-size:10px;cursor:pointer;border:none;border-radius:8px;background:rgba(255,255,255,.2);color:#fff;font-weight:600;transition:all .15s;backdrop-filter:blur(4px)}
 .sm-btn:active{transform:scale(.95);opacity:.7}
-
-/* Score area */
 .score-area{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.score-btn{padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;border:none;border-radius:10px;background:rgba(255,255,255,.9);color:var(--text);transition:all .15s;min-width:42px;text-align:center}
-.score-btn:active{transform:scale(.93);opacity:.8}
-.score-btn.up{background:var(--green);color:#fff}
-.score-btn.down{background:#ff9500;color:#fff}
-.score-btn.victory{background:var(--yellow);color:#000;font-weight:900;padding:8px 18px}
-.score-btn.trash{background:rgba(255,255,255,.2);color:#fff;font-size:16px}
-
-/* Center panel */
-.center{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px}
-.center h3{text-align:center;font-size:12px;letter-spacing:1px;color:var(--text2);text-transform:uppercase}
-.center-field{display:flex;align-items:center;gap:6px;justify-content:center}
+.score-btn{padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;border:none;border-radius:12px;background:rgba(255,255,255,.9);color:#1c1c1e;transition:all .15s;min-width:44px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.score-btn:active{transform:scale(.92);opacity:.8}
+.score-btn.up{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(52,199,89,.3)}
+.score-btn.down{background:var(--orange);color:#fff;box-shadow:0 2px 8px rgba(255,149,0,.3)}
+.score-btn.victory{background:var(--yellow);color:#000;font-weight:900;padding:8px 20px;box-shadow:0 2px 8px rgba(255,204,0,.4)}
+.score-btn.trash{background:rgba(255,255,255,.15);color:#fff;font-size:16px;box-shadow:none}
+.center{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.center h3{font-size:12px;letter-spacing:1px;color:var(--text2);text-transform:uppercase}
+.center-field{display:flex;align-items:center;gap:6px}
 .center-field label{font-size:11px;font-weight:700;color:var(--text2)}
-.center-field input{width:50px;text-align:center;font-size:15px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
-.score-display{text-align:center;font-size:52px;font-weight:900;font-variant-numeric:tabular-nums;padding:8px 0}
+.center-field input{width:50px;text-align:center;font-size:15px;padding:5px;border:1px solid var(--gray2);border-radius:10px;background:var(--card2);color:var(--text)}
+.score-display{text-align:center;font-size:56px;font-weight:900;font-variant-numeric:tabular-nums;padding:4px 0}
 .score-display .red-s{color:var(--red)}
 .score-display .blue-s{color:var(--blue)}
-.score-display .sep{color:var(--gray2);margin:0 6px}
-
-/* Timers */
-.timers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
-.timer-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;text-align:center}
+.score-display .sep{color:var(--gray2);margin:0 8px}
+.timers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.timer-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-align:center}
 .timer-box h4{font-size:11px;letter-spacing:1px;color:var(--text2);text-transform:uppercase;margin-bottom:8px}
-.timer-display{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;padding:4px 0;letter-spacing:1px;cursor:text}
+.timer-display{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;padding:4px 0;letter-spacing:1px;cursor:pointer}
 .timer-display.main-t{color:var(--green)}
-.timer-display.extra-t{color:#ff9500}
+.timer-display.extra-t{color:var(--orange)}
 .timer-display.med-t{color:var(--red)}
 .timer-controls{display:flex;gap:6px;justify-content:center;margin-top:8px}
 .timer-settings{display:flex;gap:6px;justify-content:center;margin-top:8px;align-items:center;font-size:12px;color:var(--text2)}
-.timer-settings input{width:44px;text-align:center;font-size:13px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2)}
+.timer-settings input{width:44px;text-align:center;font-size:13px;padding:4px;border:1px solid var(--gray2);border-radius:8px;background:var(--card2);color:var(--text)}
 .timer-settings label{font-weight:600}
-
-/* Position */
 .position{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
 .position label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer}
 .pos-red{color:var(--red)}
 .pos-blue{color:var(--blue)}
 input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
-
-/* Bracket */
-.bracket{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
-.bracket h4{font-size:11px;letter-spacing:1px;color:var(--text2);text-transform:uppercase;margin-bottom:8px;text-align:center}
-.bracket-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.bracket-grid label{font-size:12px;display:flex;align-items:center;gap:3px;cursor:pointer;padding:5px 12px;background:var(--card2);border-radius:8px;border:1px solid var(--gray);transition:all .15s}
-.bracket-grid label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
 </style>
 </head>
 <body>
 <div class="console">
-
-<!-- Top bar -->
 <div class="top-bar">
   <button class="btn btn-primary" onclick="openScoreboardTab()">ВЫВЕСТИ ЭКРАН</button>
   <button class="btn btn-success" onclick="goFullscreen()">РАБОЧИЙ РЕЖИМ</button>
@@ -109,18 +83,12 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
   <div class="weight-box">
     ВЕС <input type="number" id="weight" value="0" min="0"> КГ
   </div>
-  <div class="settings">
-    <label><input type="checkbox" id="opt-match-num"> Номер схватки</label>
-    <label><input type="checkbox" id="opt-auto-leader"> Авто лидер</label>
-    <label><input type="checkbox" id="opt-bracket"> Турнирная сетка</label>
-  </div>
+  <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌙</button>
 </div>
 
-<!-- Main panels -->
 <div class="main">
-  <!-- RED -->
   <div class="panel red">
-    <div class="field-group"><label>От куда</label><select id="red-origin"><option value="">—</option></select></div>
+    <div class="field-group"><label>Откуда</label><input type="text" id="red-origin" placeholder="Город / нас. пункт"></div>
     <div class="field-group"><label>Ф.И.О.</label><input type="text" id="red-name" placeholder="Имя бойца"></div>
     <div class="warnings">
       <div class="title">Предупреждение</div>
@@ -144,23 +112,19 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
     </div>
   </div>
 
-  <!-- CENTER -->
   <div class="center">
     <h3>Поединок</h3>
     <div class="center-field"><label>Период</label><input type="number" id="period" value="1" min="1"></div>
-    <div class="center-field"><label>Номер</label><input type="number" id="match-num" value="0" min="0"></div>
     <div class="score-display">
       <span class="red-s" id="red-score-display">0</span>
       <span class="sep">:</span>
       <span class="blue-s" id="blue-score-display">0</span>
     </div>
     <h3>Счёт</h3>
-    <button class="btn btn-gray" style="width:100%" onclick="switchSides()">⇄ Смена сторон</button>
   </div>
 
-  <!-- BLUE -->
   <div class="panel blue">
-    <div class="field-group"><label>От куда</label><select id="blue-origin"><option value="">—</option></select></div>
+    <div class="field-group"><label>Откуда</label><input type="text" id="blue-origin" placeholder="Город / нас. пункт"></div>
     <div class="field-group"><label>Ф.И.О.</label><input type="text" id="blue-name" placeholder="Имя бойца"></div>
     <div class="warnings">
       <div class="title">Предупреждение</div>
@@ -185,11 +149,10 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
   </div>
 </div>
 
-<!-- Timers -->
 <div class="timers">
   <div class="timer-box">
     <h4>Основной таймер</h4>
-    <div class="timer-display main-t" id="main-timer" contenteditable="false" onclick="editTimer('main')">06:00</div>
+    <div class="timer-display main-t" id="main-timer" onclick="editTimer('main')">06:00</div>
     <div class="timer-controls">
       <button class="btn btn-success btn-sm" onclick="startTimer('main')">Старт</button>
       <button class="btn btn-danger btn-sm" onclick="stopTimer('main')">Стоп</button>
@@ -229,59 +192,40 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
     </div>
   </div>
 </div>
-
-<!-- Bracket -->
-<div class="bracket">
-  <h4>Турнирная сетка</h4>
-  <div class="bracket-grid">
-    <label><input type="radio" name="bracket" value="Квалификация" checked> Квалификация</label>
-    <label><input type="radio" name="bracket" value="1/64 финала"> 1/64</label>
-    <label><input type="radio" name="bracket" value="1/32 финала"> 1/32</label>
-    <label><input type="radio" name="bracket" value="1/16 финала"> 1/16</label>
-    <label><input type="radio" name="bracket" value="1/8 финала"> 1/8</label>
-    <label><input type="radio" name="bracket" value="1/4 финала"> 1/4</label>
-    <label><input type="radio" name="bracket" value="1/2 финала"> 1/2</label>
-    <label><input type="radio" name="bracket" value="Утешительные"> Утеш.</label>
-    <label><input type="radio" name="bracket" value="3 место"> 3 место</label>
-    <label><input type="radio" name="bracket" value="Финал"> Финал</label>
-  </div>
-</div>
 </div>
 
 <script>
-/* === STATE === */
 const state={red:{score:0,warnings:[false,false,false]},blue:{score:0,warnings:[false,false,false]}};
 const timers={main:{remaining:360,interval:null,running:false},extra:{remaining:30,interval:null,running:false},med:{remaining:240,interval:null,running:false}};
 let sbWin=null;
+let darkMode=false;
 
-/* === AUDIO === */
 const audioCtx=new(window.AudioContext||window.webkitAudioContext)();
 function beep(f,d){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;g.gain.value=.3;o.start();o.stop(audioCtx.currentTime+d)}
 
-/* === REGIONS === */
-const regions=['Москва','Санкт-Петербург','Дагестан','Чечня','Татарстан','Краснодарский край','Ростовская обл.','Самарская обл.','Свердловская обл.','Новосибирская обл.','Башкортостан','Осетия','Кабардино-Балкария','Ингушетия','Адыгея','Карачаево-Черкесия','Тюменская обл.','Красноярский край','Пермский край','Волгоградская обл.','Другой регион'];
-['red-origin','blue-origin'].forEach(id=>{const s=document.getElementById(id);regions.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;s.appendChild(o)})});
+/* Theme */
+function toggleTheme(){
+  darkMode=!darkMode;
+  document.documentElement.setAttribute('data-theme',darkMode?'dark':'');
+  document.getElementById('theme-btn').textContent=darkMode?'☀️':'🌙';
+}
 
-/* === SCORES === */
-function addScore(side,pts){state[side].score=Math.max(0,state[side].score+pts);updateScoreDisplay();if(document.getElementById('opt-auto-leader').checked)checkAutoLeader()}
+/* Scores */
+function addScore(side,pts){state[side].score=Math.max(0,state[side].score+pts);updateScoreDisplay()}
 function resetScore(side){state[side].score=0;updateScoreDisplay()}
 function updateScoreDisplay(){
   document.getElementById('red-score-display').textContent=state.red.score;
   document.getElementById('blue-score-display').textContent=state.blue.score;
   syncScoreboard();
 }
-function checkAutoLeader(){
-  document.querySelector('.panel.red').style.outline=state.red.score>state.blue.score?'3px solid gold':'none';
-  document.querySelector('.panel.blue').style.outline=state.blue.score>state.red.score?'3px solid gold':'none';
-}
 
-/* === WARNINGS === */
+/* Warnings */
 function toggleWarn(s,n){state[s].warnings[n-1]=!state[s].warnings[n-1];updateWarningDisplay(s)}
 function activateWarnings(s){state[s].warnings=[true,true,true];updateWarningDisplay(s)}
 function resetWarnings(s){state[s].warnings=[false,false,false];updateWarningDisplay(s)}
 function updateWarningDisplay(s){for(let i=1;i<=3;i++)document.getElementById(`${s}-w${i}`).classList.toggle('active',state[s].warnings[i-1]);syncScoreboard()}
 
-/* === TIMERS === */
+/* Timers */
 function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
 function getInitial(n){
   if(n==='main')return parseInt(document.getElementById('main-min').value||6)*60;
@@ -301,20 +245,17 @@ function startTimer(n){
 }
 function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval)}
 function resetTimer(n){stopTimer(n);timers[n].remaining=getInitial(n);updateTimerDisplay(n)}
-
-/* Edit timer by clicking on it */
 function editTimer(n){
   if(timers[n].running)return;
-  const el=document.getElementById(n+'-timer');
-  const cur=el.textContent;
-  const val=prompt('Введите время (ММ:СС):',cur);
+  const val=prompt('Введите время (ММ:СС):',document.getElementById(n+'-timer').textContent);
   if(!val)return;
-  const parts=val.split(':');
-  if(parts.length===2){const m=parseInt(parts[0])||0,s=parseInt(parts[1])||0;timers[n].remaining=m*60+s;updateTimerDisplay(n)}
-  else if(parts.length===1){const total=parseInt(parts[0])||0;timers[n].remaining=total;updateTimerDisplay(n)}
+  const p=val.split(':');
+  if(p.length===2){timers[n].remaining=(parseInt(p[0])||0)*60+(parseInt(p[1])||0)}
+  else{timers[n].remaining=parseInt(p[0])||0}
+  updateTimerDisplay(n);
 }
 
-/* === VICTORY === */
+/* Victory */
 function victory(side){
   const name=document.getElementById(side+'-name').value||(side==='red'?'КРАСНЫЙ':'СИНИЙ');
   beep(1200,.3);setTimeout(()=>beep(1400,.3),350);setTimeout(()=>beep(1600,.5),700);
@@ -322,19 +263,7 @@ function victory(side){
   alert('🏆 ПОБЕДА: '+name+' ('+(side==='red'?'красный':'синий')+')');
 }
 
-/* === SWITCH === */
-function switchSides(){
-  const tmp={score:state.red.score,warnings:[...state.red.warnings]};
-  state.red.score=state.blue.score;state.blue.score=tmp.score;
-  state.red.warnings=[...state.blue.warnings];state.blue.warnings=[...tmp.warnings];
-  const rn=document.getElementById('red-name').value,bn=document.getElementById('blue-name').value;
-  document.getElementById('red-name').value=bn;document.getElementById('blue-name').value=rn;
-  const ro=document.getElementById('red-origin').value,bo=document.getElementById('blue-origin').value;
-  document.getElementById('red-origin').value=bo;document.getElementById('blue-origin').value=ro;
-  updateScoreDisplay();updateWarningDisplay('red');updateWarningDisplay('blue');
-}
-
-/* === NEW MATCH === */
+/* New match */
 function newMatch(){
   if(!confirm('Начать новую схватку? Все данные будут сброшены.'))return;
   state.red.score=0;state.blue.score=0;state.red.warnings=[false,false,false];state.blue.warnings=[false,false,false];
@@ -345,11 +274,12 @@ function newMatch(){
   updateScoreDisplay();updateWarningDisplay('red');updateWarningDisplay('blue');
 }
 
-/* === SCOREBOARD IN NEW TAB === */
+/* Scoreboard in new tab */
 function getScoreboardHTML(){
   const pos=document.querySelector('input[name="position"]:checked')?.value||'red';
-  const bracket=document.querySelector('input[name="bracket"]:checked')?.value||'';
   const w=document.getElementById('weight').value;
+  const extraRunning=timers.extra.running;
+  const medRunning=timers.med.running;
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Табло</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -357,24 +287,25 @@ body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF
 .top{display:flex;flex:1}
 .side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative}
 .side.r{background:linear-gradient(180deg,#c0392b,#e74c3c)}
-.side.b{background:linear-gradient(180deg,#2471a3,#2e86c1)}
+.side.b{background:linear-gradient(180deg,#1a5276,#2e86c1)}
 .origin{font-size:2vw;opacity:.8;margin-bottom:8px}
 .name{font-size:3vw;font-weight:800;margin-bottom:16px;text-align:center}
-.score-big{font-size:16vw;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
-.warns{display:flex;gap:12px;margin-top:16px}
-.w{width:3.5vw;height:3.5vw;border-radius:50%;border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:1.8vw;font-weight:700}
-.w.on{background:#f1c40f;color:#000;border-color:#f1c40f}
+.score-big{font-size:18vw;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.warns{display:flex;gap:14px;margin-top:16px}
+.w{width:3.5vw;height:3.5vw;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.8vw;font-weight:700}
+.w.on{background:#f1c40f;color:#000;border-color:#f1c40f;box-shadow:0 0 20px rgba(241,196,15,.5)}
 .mid{width:10vw;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.per-label{font-size:1.3vw;color:#888}
+.per-label{font-size:1.3vw;color:#666}
 .per-num{font-size:4vw;font-weight:900}
-.wt{font-size:1.2vw;color:#aaa}
-.brk{font-size:1.1vw;color:#f39c12}
-.bottom{height:20vh;background:#111;display:flex;align-items:center;justify-content:center;gap:60px}
+.wt{font-size:1.4vw;color:#aaa}
+.bottom{height:18vh;background:#111;display:flex;align-items:center;justify-content:center;gap:60px}
 .tmr{text-align:center}
-.tmr-label{font-size:1.1vw;color:#888;margin-bottom:4px;text-transform:uppercase}
-.tmr-val{font-size:5.5vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace}
+.tmr-label{font-size:1.1vw;color:#666;margin-bottom:4px;text-transform:uppercase}
+.tmr-val{font-size:6vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace}
 .green{color:#2ecc71}.yellow{color:#f39c12}.red{color:#e74c3c}
-.extra-side{position:absolute;bottom:10px;font-size:4vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;color:#f39c12;opacity:.9}
+.extra-side{position:absolute;bottom:20px;font-size:4vw;font-weight:900;font-variant-numeric:tabular-nums;font-family:'SF Mono','Courier New',monospace;color:#f39c12;opacity:.95;display:none}
+.extra-side.visible{display:block}
+.tmr.hidden{display:none}
 </style></head><body>
 <div class="top">
   <div class="side r">
@@ -382,25 +313,24 @@ body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF
     <div class="name" id="sb-rn">${document.getElementById('red-name').value||'КРАСНЫЙ'}</div>
     <div class="score-big" id="sb-rs">${state.red.score}</div>
     <div class="warns"><div class="w${state.red.warnings[0]?' on':''}" id="rw1">1</div><div class="w${state.red.warnings[1]?' on':''}" id="rw2">2</div><div class="w${state.red.warnings[2]?' on':''}" id="rw3">3</div></div>
-    ${pos==='red'?'<div class="extra-side" id="extra-on-side">'+fmt(timers.extra.remaining)+'</div>':''}
+    <div class="extra-side${pos==='red'&&extraRunning?' visible':''}" id="extra-on-red">${fmt(timers.extra.remaining)}</div>
   </div>
   <div class="mid">
     <div class="per-label">ПЕРИОД</div>
     <div class="per-num" id="sb-per">${document.getElementById('period').value}</div>
     <div class="wt" id="sb-wt">${w>0?w+' кг':''}</div>
-    <div class="brk" id="sb-brk">${bracket}</div>
   </div>
   <div class="side b">
     <div class="origin" id="sb-bo">${document.getElementById('blue-origin').value}</div>
     <div class="name" id="sb-bn">${document.getElementById('blue-name').value||'СИНИЙ'}</div>
     <div class="score-big" id="sb-bs">${state.blue.score}</div>
     <div class="warns"><div class="w${state.blue.warnings[0]?' on':''}" id="bw1">1</div><div class="w${state.blue.warnings[1]?' on':''}" id="bw2">2</div><div class="w${state.blue.warnings[2]?' on':''}" id="bw3">3</div></div>
-    ${pos==='blue'?'<div class="extra-side" id="extra-on-side">'+fmt(timers.extra.remaining)+'</div>':''}
+    <div class="extra-side${pos==='blue'&&extraRunning?' visible':''}" id="extra-on-blue">${fmt(timers.extra.remaining)}</div>
   </div>
 </div>
 <div class="bottom">
   <div class="tmr"><div class="tmr-label">Основной</div><div class="tmr-val green" id="sb-mt">${fmt(timers.main.remaining)}</div></div>
-  <div class="tmr"><div class="tmr-label">Мед. помощь</div><div class="tmr-val red" id="sb-med">${fmt(timers.med.remaining)}</div></div>
+  <div class="tmr${medRunning?'':' hidden'}" id="sb-med-box"><div class="tmr-label">Мед. помощь</div><div class="tmr-val red" id="sb-med">${fmt(timers.med.remaining)}</div></div>
 </div>
 </body></html>`;
 }
@@ -430,27 +360,29 @@ function syncScoreboard(){
     d.getElementById('sb-per').textContent=document.getElementById('period').value;
     const w=document.getElementById('weight').value;
     d.getElementById('sb-wt').textContent=w>0?w+' кг':'';
-    d.getElementById('sb-brk').textContent=document.querySelector('input[name="bracket"]:checked')?.value||'';
     d.getElementById('sb-mt').textContent=fmt(timers.main.remaining);
-    d.getElementById('sb-med').textContent=fmt(timers.med.remaining);
+    /* Extra timer: show on correct side only when running */
+    const er=d.getElementById('extra-on-red');
+    const eb=d.getElementById('extra-on-blue');
+    if(er){er.textContent=fmt(timers.extra.remaining);er.classList.toggle('visible',pos==='red'&&timers.extra.running)}
+    if(eb){eb.textContent=fmt(timers.extra.remaining);eb.classList.toggle('visible',pos==='blue'&&timers.extra.running)}
+    /* Med timer: show only when running */
+    const medBox=d.getElementById('sb-med-box');
+    const medVal=d.getElementById('sb-med');
+    if(medBox)medBox.classList.toggle('hidden',!timers.med.running);
+    if(medVal)medVal.textContent=fmt(timers.med.remaining);
     for(let i=1;i<=3;i++){d.getElementById('rw'+i).classList.toggle('on',state.red.warnings[i-1]);d.getElementById('bw'+i).classList.toggle('on',state.blue.warnings[i-1])}
-    let eos=d.getElementById('extra-on-side');
-    if(eos)eos.textContent=fmt(timers.extra.remaining);
   }catch(e){}
 }
 
-/* Sync loop */
 setInterval(syncScoreboard,300);
-
-/* === INIT === */
 resetTimer('main');resetTimer('extra');resetTimer('med');
 
-/* Keyboard */
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.target.tagName==='INPUT')return;
   if(e.code==='Space'){e.preventDefault();timers.main.running?stopTimer('main'):startTimer('main')}
-  if(e.code==='KeyF'){openScoreboardTab()}
-  if(e.code==='Escape'){closeScoreboardTab()}
+  if(e.code==='KeyF')openScoreboardTab();
+  if(e.code==='Escape')closeScoreboardTab();
 });
 </script>
 </body>
