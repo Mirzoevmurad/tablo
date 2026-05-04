@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,10 +70,30 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sa
 .pos-red{color:var(--red)}
 .pos-blue{color:var(--blue)}
 input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
+/* Login overlay */
+.login-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;z-index:99999}
+.login-box{background:var(--card);border-radius:20px;padding:32px;width:320px;box-shadow:0 8px 40px rgba(0,0,0,.4);text-align:center}
+.login-box h2{margin-bottom:20px;font-size:20px;color:var(--text)}
+.login-box input{width:100%;padding:10px 14px;font-size:15px;border:1px solid var(--gray2);border-radius:12px;background:var(--card2);color:var(--text);margin-bottom:12px}
+.login-box button{width:100%;padding:10px;font-size:15px;font-weight:700;border:none;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer}
+.login-box button:active{transform:scale(.97);opacity:.85}
+.login-box .err{color:var(--red);font-size:13px;margin-bottom:8px;display:none}
 </style>
 </head>
 <body>
-<div class="console">
+
+<!-- Login screen -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-box">
+    <h2>🔒 Вход в систему</h2>
+    <input type="text" id="login-user" placeholder="Логин" value="Admin">
+    <input type="password" id="login-pass" placeholder="Пароль">
+    <div class="err" id="login-err">Неверный логин или пароль</div>
+    <button onclick="tryLogin()">Войти</button>
+  </div>
+</div>
+
+<div class="console" id="console-main" style="display:none">
 <div class="top-bar">
   <button class="btn btn-primary" onclick="openScoreboardTab()">ВЫВЕСТИ ЭКРАН</button>
   <button class="btn btn-success" onclick="goFullscreen()">РАБОЧИЙ РЕЖИМ</button>
@@ -83,7 +103,7 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
   <div class="weight-box">
     ВЕС <input type="number" id="weight" value="0" min="0"> КГ
   </div>
-  <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️</button>
 </div>
 
 <div class="main">
@@ -195,13 +215,34 @@ input[type=radio]{width:16px;height:16px;accent-color:var(--blue)}
 </div>
 
 <script>
+/*
+ * === НАСТРОЙКА ПАРОЛЯ ===
+ * Логин и пароль задаются ниже. Для изменения отредактируйте
+ * файл index.html (этот файл), строки с APP_LOGIN и APP_PASSWORD.
+ * На VPS: /var/www/tablo/index.html
+ */
+const APP_LOGIN = 'Admin';
+const APP_PASSWORD = '01011998';
+
+function tryLogin(){
+  const u=document.getElementById('login-user').value;
+  const p=document.getElementById('login-pass').value;
+  if(u===APP_LOGIN&&p===APP_PASSWORD){
+    document.getElementById('login-overlay').style.display='none';
+    document.getElementById('console-main').style.display='block';
+  }else{
+    document.getElementById('login-err').style.display='block';
+  }
+}
+document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()});
+
 const state={red:{score:0,warnings:[false,false,false]},blue:{score:0,warnings:[false,false,false]}};
 const timers={main:{remaining:360,interval:null,running:false},extra:{remaining:30,interval:null,running:false},med:{remaining:240,interval:null,running:false}};
 let sbWin=null;
-let darkMode=false;
+let darkMode=true;
 
 const audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-function beep(f,d){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;g.gain.value=.3;o.start();o.stop(audioCtx.currentTime+d)}
+function beep(f,d,vol){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;g.gain.value=vol||.3;o.start();o.stop(audioCtx.currentTime+d)}
 
 /* Theme */
 function toggleTheme(){
@@ -238,7 +279,11 @@ function startTimer(n){
   audioCtx.resume();
   timers[n].running=true;
   timers[n].interval=setInterval(()=>{
-    if(timers[n].remaining<=0){stopTimer(n);beep(880,.5);setTimeout(()=>beep(880,.5),600);setTimeout(()=>beep(880,1),1200);return}
+    if(timers[n].remaining<=0){
+      stopTimer(n);
+      if(n==='main'){beep(880,1,.8);setTimeout(()=>beep(880,1,.8),1100);setTimeout(()=>beep(660,1.5,1),2200)}
+      return;
+    }
     timers[n].remaining--;updateTimerDisplay(n);
   },1000);
   if(n==='extra'&&!timers.main.running&&timers.main.remaining>0)startTimer('main');
@@ -342,8 +387,14 @@ function openScoreboardTab(){
 }
 function closeScoreboardTab(){if(sbWin&&!sbWin.closed)sbWin.close();sbWin=null}
 function goFullscreen(){
-  if(!sbWin||sbWin.closed){openScoreboardTab();setTimeout(()=>{try{sbWin.document.documentElement.requestFullscreen()}catch(e){}},500);return}
-  try{sbWin.document.documentElement.requestFullscreen()}catch(e){}
+  if(!sbWin||sbWin.closed){
+    openScoreboardTab();
+    setTimeout(()=>{
+      try{sbWin.focus();sbWin.document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+    },800);
+    return;
+  }
+  try{sbWin.focus();sbWin.document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
 }
 
 function syncScoreboard(){
@@ -361,12 +412,10 @@ function syncScoreboard(){
     const w=document.getElementById('weight').value;
     d.getElementById('sb-wt').textContent=w>0?w+' кг':'';
     d.getElementById('sb-mt').textContent=fmt(timers.main.remaining);
-    /* Extra timer: show on correct side only when running */
     const er=d.getElementById('extra-on-red');
     const eb=d.getElementById('extra-on-blue');
     if(er){er.textContent=fmt(timers.extra.remaining);er.classList.toggle('visible',pos==='red'&&timers.extra.running)}
     if(eb){eb.textContent=fmt(timers.extra.remaining);eb.classList.toggle('visible',pos==='blue'&&timers.extra.running)}
-    /* Med timer: show only when running */
     const medBox=d.getElementById('sb-med-box');
     const medVal=d.getElementById('sb-med');
     if(medBox)medBox.classList.toggle('hidden',!timers.med.running);
