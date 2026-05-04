@@ -268,12 +268,30 @@ function updateWarningDisplay(s){for(let i=1;i<=3;i++)document.getElementById(`$
 
 /* Timers */
 function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function fmtMs(ms){const s=Math.floor(ms/1000),cs=Math.floor((ms%1000)/10);return s+'.'+String(cs).padStart(2,'0')}
 function getInitial(n){
   if(n==='main')return parseInt(document.getElementById('main-min').value||6)*60;
   if(n==='extra')return parseInt(document.getElementById('extra-sec').value||30);
   if(n==='med')return parseInt(document.getElementById('med-min').value||4)*60;
 }
 function updateTimerDisplay(n){document.getElementById(n+'-timer').textContent=fmt(timers[n].remaining);syncScoreboard()}
+let mainMsMode=false,mainMsRemaining=0,mainMsInterval=null;
+function startMsCountdown(){
+  mainMsMode=true;
+  mainMsRemaining=timers.main.remaining*1000;
+  clearInterval(timers.main.interval);
+  mainMsInterval=setInterval(()=>{
+    mainMsRemaining-=10;
+    if(mainMsRemaining<=0){
+      mainMsRemaining=0;mainMsMode=false;clearInterval(mainMsInterval);
+      timers.main.remaining=0;stopTimer('main');
+      beep(880,1,.8);setTimeout(()=>beep(880,1,.8),1100);setTimeout(()=>beep(660,1.5,1),2200);startBreak();
+      return;
+    }
+    timers.main.remaining=Math.ceil(mainMsRemaining/1000);
+    syncScoreboard();
+  },10);
+}
 function startTimer(n){
   if(timers[n].running)return;
   audioCtx.resume();
@@ -285,10 +303,11 @@ function startTimer(n){
       return;
     }
     timers[n].remaining--;updateTimerDisplay(n);
+    if(n==='main'&&timers[n].remaining<=10&&timers[n].remaining>0){startMsCountdown();return}
   },1000);
   if(n==='extra'&&!timers.main.running&&timers.main.remaining>0)startTimer('main');
 }
-function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval)}
+function stopTimer(n){timers[n].running=false;clearInterval(timers[n].interval);if(n==='main'){mainMsMode=false;clearInterval(mainMsInterval)}}
 function startBreak(){
   const bSec=parseInt(document.getElementById('main-break').value)||30;
   timers.main.remaining=bSec;
@@ -430,7 +449,7 @@ function syncScoreboard(){
     d.getElementById('sb-per').textContent=document.getElementById('period').value;
     const w=document.getElementById('weight').value;
     d.getElementById('sb-wt').textContent=w>0?w+' кг':'';
-    d.getElementById('sb-mt').textContent=fmt(timers.main.remaining);
+    d.getElementById('sb-mt').textContent=mainMsMode?fmtMs(mainMsRemaining):fmt(timers.main.remaining);
     const er=d.getElementById('extra-on-red');
     const eb=d.getElementById('extra-on-blue');
     if(er){er.textContent=fmt(timers.extra.remaining);er.classList.toggle('visible',pos==='red'&&timers.extra.running)}
